@@ -1,0 +1,10 @@
+net\karaoke\TimeParser.class
+net\karaoke\KaraokeCommand.class
+net\karaoke\InventoryManager.class
+net\karaoke\KaraokeExpansion.class
+net\karaoke\KaraokeCommand$PermissionGate.class
+net\karaoke\KaraokePlugin$ParticipantRole.class
+net\karaoke\KaraokePlugin.class
+net\karaoke\KaraokeCommand$2.class
+net\karaoke\KaraokeCommand$1.class
+net\karaoke\KaraokeCommand$TimePrompt.class

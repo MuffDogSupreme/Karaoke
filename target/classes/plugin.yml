@@ -1,0 +1,32 @@
+name: Karaoke
+version: 1.0
+main: net.karaoke.KaraokePlugin
+api-version: "1.21.11"
+authors:
+  - MuffDogSupreme
+softdepend:
+  - LuckPerms
+  - PlaceholderAPI
+commands:
+  karaoke:
+    description: Primary control command for the karaoke event
+    usage: /karaoke [setup|start|stop|time|add|remove|queue|status|leaderboard|winner|drop|execute|reload]
+    aliases: [k]
+    permission: karaoke.host
+  vote:
+    description: Open the voting interface
+    usage: /vote
+    permission: karaoke.vote
+permissions:
+  karaoke.host:
+    description: Allows managing the karaoke event
+    default: op
+  karaoke.judge:
+    description: Allows certain judge interactions
+    default: op
+  karaoke.execute:
+    description: Allows execution controls for the stage
+    default: op
+  karaoke.vote:
+    description: Allows player to open the voting GUI
+    default: true

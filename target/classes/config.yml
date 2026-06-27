@@ -1,0 +1,135 @@
+# ==========================================
+# Karaoke Plugin - Configuration
+# READ-ONLY at runtime — all session data goes to data.yml
+# ==========================================
+
+# Timezone used for event log file timestamps (e.g. "Australia/Sydney", "America/New_York")
+timezone: "UTC"
+
+# ─── Countdown ────────────────────────────────────────────────────────────────
+# If true, the countdown auto-fires the event start when it hits zero.
+# If false, it only plays title milestones and then stops.
+countdown-auto-start: true
+
+# ─── Round Timer ──────────────────────────────────────────────────────────────
+# Per-singer time limit in seconds. Set 0 to disable.
+round-duration-seconds: 0
+
+# If true AND the queue has players, auto-advance to the next singer when the round timer ends.
+round-auto-advance-queue: false
+
+# ─── Stage Drop ───────────────────────────────────────────────────────────────
+# Seconds before the stage floor restores after /karaoke drop.
+# If the singer survived the fall (didn't die), they are teleported back at this point.
+# If they died, they are teleported back on respawn instead.
+stage-drop-restore-delay-seconds: 10
+
+# ─── LuckPerms Group Names ────────────────────────────────────────────────────
+# These must exactly match group names in your LuckPerms installation.
+roles:
+  luckperms-listener-group: "listener"   # Added to 'default' group globally during event
+  luckperms-judge-group:    "judge"      # Applied per judge individually
+  luckperms-singer-group:   "singer"     # Applied per active singer individually
+
+# ─── LuckPerms Commands ───────────────────────────────────────────────────────
+# The exact console commands executed for each role action.
+# Placeholders: {player} = player name, {group} = group name from 'roles' above,
+#               {ordinal} = judge number (1, 2, 3...)
+#
+# Set any command to "" to skip that action entirely.
+luckperms-commands:
+  # Singer role — assigned when a player takes the stage
+  singer-add:    "lp user {player} parent add {group}"
+  singer-remove: "lp user {player} parent remove {group}"
+
+  # Listener role — applied to the 'default' group so ALL players get it at once
+  listener-add:    "lp group default parent add {group}"
+  listener-remove: "lp group default parent remove {group}"
+
+  # Judge role — assigned per judge
+  judge-add:    "lp user {player} parent add {group}"
+  judge-remove: "lp user {player} parent remove {group}"
+
+  # Judge name suffix — shown next to their name (e.g.  [J1])
+  # LP receives remaining args joined with spaces, so the leading space before [J{ordinal}] is preserved.
+  judge-suffix-set: 'lp user {player} meta addsuffix 1000 " &6[&eJ{ordinal}&6]&r"'
+  judge-suffix-clear: "lp user {player} meta removesuffix 1000"
+
+# ─── Event Commands ───────────────────────────────────────────────────────────
+# Commands run for EVERY online player when the event starts or ends.
+# Each player runs the command with * permissions, so warps and other
+# permission-gated commands work without needing the player to be op.
+# Placeholder: {player} = that player's name
+# Set to [] to disable.
+event-commands:
+  on-start: []
+  #  - "warp karaoke"
+
+  on-stop: []
+  #  - "warp spawn"
+
+# ─── Scoring Modifiers ────────────────────────────────────────────────────────
+scoring:
+  judge-yes-modifier:    1.0    # Points added when a judge votes YES
+  judge-no-modifier:     0.0    # Points added when a judge votes NO
+  audience-yes-modifier: 0.1    # Points added when audience votes YES
+  audience-no-modifier: -0.1    # Points deducted when audience votes NO
+
+# ─── Locations ────────────────────────────────────────────────────────────────
+# Default fallback locations. Overridden at runtime via /karaoke setup — saved to data.yml.
+# Leave these empty (remove the world/x/y/z keys) to require setup before use.
+locations:
+  stage-teleport:    {}
+  listener-deck:     {}
+  judge-bench:       {}
+  spawn:             {}
+  trapdoor-region:
+    pos1: {}
+    pos2: {}
+  execution-chamber: {}
+  execution-trigger: {}
+
+# ─── Judge Display Blocks ─────────────────────────────────────────────────────
+# Overridden at runtime via /karaoke setup — saved to data.yml.
+visual-displays:
+  judge-1-block: {}
+  judge-2-block: {}
+  judge-3-block: {}
+  judge-4-block: {}
+
+# ==========================================
+# Chat & Title Messages
+# Supports & colour codes.
+# Placeholders: %player%, %pos%, %time%, %singer%
+# ==========================================
+messages:
+  prefix:               "&8[&6Karaoke&8] &r"
+  no-permission:        "&cYou don't have permission for that!"
+
+  # Event lifecycle
+  event-started:        "&aKaraoke Night has begun! Sit back and enjoy the show!"
+  event-stopped:        "&aKaraoke Night is over! Thanks for joining us."
+  event-auto-start:     "&6The countdown has ended — &aKaraoke Night is starting!"
+
+  # Countdown
+  time-announcement:    "&aKaraoke Night starts in &e%time%&a! Warp now to grab a seat!"
+
+  # Singer
+  singer-live:          "&a♪ You're live on stage! Give it everything you've got!"
+  singer-disconnected:  "&c%player% (active singer) disconnected — stage has been reset."
+
+  # Judge
+  judge-assigned:       "&aYou've been assigned as a judge for this event!"
+
+  # Voting
+  vote-cast-judge-yes:  "&aYou voted &2YES&a for &e%singer%&a! &7(+Judge Point)"
+  vote-cast-judge-no:   "&cYou voted &4NO&c for &e%singer%&c. &7(+0 Points)"
+  vote-cast-audience:   "&aYour audience vote has been recorded!"
+  voted-already:        "&cYou've already voted for this singer!"
+  vote-self-error:      "&cYou can't vote for your own performance!"
+
+  # Queue
+  queue-added:          "&e%player% &7has been added to the singer queue at position &e#%pos%&7."
+  queue-removed:        "&e%player% &7has been removed from the singer queue."
+  queue-next:           "&6♪ Next up: &e%player% &6is taking the stage! &6♪"
+  queue-empty:          "&cThe singer queue is empty."
