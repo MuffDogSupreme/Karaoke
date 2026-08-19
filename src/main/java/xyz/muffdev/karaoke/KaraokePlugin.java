@@ -1,4 +1,4 @@
-package net.karaoke;
+package xyz.muffev.karaoke;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;

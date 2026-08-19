@@ -4,7 +4,7 @@
 # ==========================================
 
 # Timezone used for event log file timestamps (e.g. "Australia/Sydney", "America/New_York")
-timezone: "UTC"
+timezone: "AEDT"
 
 # ─── Countdown ────────────────────────────────────────────────────────────────
 # If true, the countdown auto-fires the event start when it hits zero.

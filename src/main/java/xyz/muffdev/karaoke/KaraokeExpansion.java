@@ -1,4 +1,4 @@
-package net.karaoke;
+package xyz.muffev.karaoke;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.Bukkit;

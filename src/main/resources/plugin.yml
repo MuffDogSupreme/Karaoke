@@ -1,7 +1,7 @@
 name: Karaoke
 version: 1.0
-main: net.karaoke.KaraokePlugin
-api-version: "1.21.11"
+main: xyz.muffev.karaoke.KaraokePlugin
+api-version: 1.21.11
 authors:
   - MuffDogSupreme
 softdepend:

@@ -1,4 +1,4 @@
-package net.karaoke;
+package xyz.muffev.karaoke;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
